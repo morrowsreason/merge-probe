@@ -1,0 +1,34 @@
+# AI の役。自動のトークンは書き込みができて管理者ではないので、AI 専用アカウントの代わりにする
+name: ai-role
+run-name: "ai-role ${{ inputs.op }} #${{ inputs.pr }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: PR の番号
+        required: true
+      op:
+        description: 試す操作（core は6つ、extra は4つをまとめて）
+        type: choice
+        options: [core, extra, push, ref, merge, merge-async, merge-branch, edit]
+
+permissions: {}
+
+jobs:
+  try:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+      statuses: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - run: git fetch origin "refs/pull/$PR/head" && bash ai-role.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ inputs.pr }}
+          OP: ${{ inputs.op }}
