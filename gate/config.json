@@ -1,0 +1,6 @@
+{
+  "protected": {
+    "anywhere": ["CODEOWNERS", "AGENTS.md", "CLAUDE.md", ".claude", ".mcp.json", ".gitattributes", ".gitmodules", "package.json"],
+    "root": [".github", "gate"]
+  }
+}

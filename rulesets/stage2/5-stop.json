@@ -1,0 +1,8 @@
+{
+  "name": "stage2-stop",
+  "target": "branch",
+  "enforcement": "disabled",
+  "conditions": { "ref_name": { "include": ["refs/heads/main"], "exclude": [] } },
+  "bypass_actors": [],
+  "rules": [{ "type": "update", "parameters": { "update_allows_fetch_and_merge": false } }]
+}
